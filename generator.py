@@ -6,7 +6,7 @@ class Generator:
 
     characters_selection = string.ascii_letters + string.digits + "".join(['.','/','!','#','@'])
     is_password_standard = False
-    password_length_choice = False
+    
 
     def __init__(self, length):
 
@@ -21,7 +21,7 @@ class Generator:
             digits_amount = 0
             password = ""
 
-            for i in range(int(self.length)):
+            for i in range(self.length):
                 password = password + secrets.choice(self.characters_selection)
 
             for c in password:
@@ -37,11 +37,3 @@ class Generator:
                 self.is_password_standard = True
 
         return password
-
-
-"""while password_length_choice == False:
-
-    if length != 16 and length != 32 and length != 64:
-        length = int(input('You need to choose between 16, 32 or 64: '))
-    else:
-        password_length_choice = True"""
